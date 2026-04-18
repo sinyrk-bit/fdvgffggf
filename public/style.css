@@ -1,0 +1,804 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;700&display=swap');
+
+:root{
+  --bg:#050b16;
+  --bg2:#091427;
+  --line:rgba(91,138,255,.22);
+  --line2:rgba(128,217,255,.30);
+  --text:#edf4ff;
+  --muted:#9bb2d1;
+  --gold:#ffbf3c;
+  --ok:#2ee6a6;
+  --danger:#ff5e7e;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  color:var(--text);
+  font:15px/1.3 'Rajdhani',Segoe UI,Arial,sans-serif;
+  background:
+    linear-gradient(180deg,rgba(3,7,18,.62),rgba(3,7,18,.80)),
+    url('/overlay-bg-cyberpunk.png') center/cover no-repeat fixed;
+  overflow:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(56,189,248,.14), transparent 20%),
+    radial-gradient(circle at 80% 12%, rgba(217,70,239,.16), transparent 22%),
+    radial-gradient(circle at 50% 86%, rgba(79,70,229,.12), transparent 24%),
+    linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.02) 1px, transparent 1px);
+  background-size:auto,auto,auto,42px 42px,42px 42px;
+  pointer-events:none;
+  opacity:.9;
+}
+
+.appShell{
+  max-width:1680px;
+  height:100dvh;
+  margin:0 auto;
+  padding:14px 16px 12px;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr);
+  gap:10px;
+}
+.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.title,.panelTitle,.chip b,.meName,.meScore,.name,.overlayTop h2,.traitName,.btn,.overlayCloseBtn,.arenaLabel,.fieldLabel,.badge{
+  font-family:'Orbitron',sans-serif;
+}
+.title{font-size:34px;font-weight:900;letter-spacing:.4px;color:#eaf4ff;text-shadow:0 0 18px rgba(56,189,248,.18);line-height:1}
+.title span{background:linear-gradient(90deg,#ffbf3c,#fff176);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.sub{color:#bbd0ea;font-size:14px;margin-top:4px;max-width:900px}
+.badge{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(6,14,28,.55);box-shadow:0 0 24px rgba(76,201,255,.08) inset;color:#d0e8ff;font-size:14px}
+
+.panel{
+  position:relative;
+  background:linear-gradient(180deg,rgba(7,13,28,.48),rgba(5,9,20,.55));
+  border:1px solid var(--line);
+  border-radius:22px;
+  backdrop-filter:blur(8px);
+  box-shadow:0 14px 32px rgba(0,0,0,.24),0 0 0 1px rgba(255,255,255,.02) inset;
+  overflow:hidden;
+  min-height:0;
+}
+.panel::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:22px;
+  padding:1px;
+  background:linear-gradient(135deg,rgba(103,232,249,.22),transparent 30%,transparent 70%,rgba(155,140,255,.18));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+}
+
+.topgrid.compactLayout{
+  display:grid;
+  grid-template-columns:290px minmax(0,1fr) 260px;
+  gap:12px;
+  align-items:stretch;
+  min-height:0;
+  overflow:hidden;
+}
+.leftcol,.rightcol{display:grid;gap:12px;min-height:0}
+.leftcol{grid-template-rows:auto auto auto}
+.rightcol{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+.rightcol>.panel{display:flex;flex-direction:column;min-height:0}
+.pad{padding:14px}
+.stack{display:grid;gap:9px}
+.panelTitle{font-size:15px;font-weight:900;color:#e8f2ff;text-shadow:0 0 10px rgba(56,189,248,.18);margin-bottom:6px}
+
+input,select{
+  width:100%;
+  background:linear-gradient(180deg,rgba(8,18,34,.82),rgba(6,15,31,.88));
+  border:1px solid var(--line);
+  color:var(--text);
+  padding:11px 13px;
+  border-radius:15px;
+  outline:none;
+  box-shadow:0 0 0 1px rgba(255,255,255,.02) inset;
+  font-size:16px;
+  font-family:'Rajdhani',sans-serif;
+}
+input:focus,select:focus{border-color:var(--line2);box-shadow:0 0 0 3px rgba(76,201,255,.08)}
+.fieldLabel{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:#b7d4f8}
+
+.btn,.ghostBtn,.choiceBtn{
+  position:relative;
+  border:none;
+  border-radius:15px;
+  padding:11px 16px;
+  cursor:pointer;
+  color:white;
+  font-weight:800;
+  letter-spacing:.03em;
+  transition:.2s transform,.2s filter,.2s opacity;
+  background:linear-gradient(180deg,#4f9cff,#2563eb);
+  box-shadow:0 8px 24px rgba(37,99,235,.28),0 0 24px rgba(76,201,255,.12) inset;
+  font-size:14px;
+}
+.btn:hover,.ghostBtn:hover,.choiceBtn:hover,.overlayCloseBtn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none}
+.btn.gold{background:linear-gradient(180deg,#ffcc52,#d97706);box-shadow:0 8px 24px rgba(217,119,6,.24),0 0 24px rgba(255,191,60,.12) inset}
+.btn.dark,.ghostBtn{background:linear-gradient(180deg,#334155,#1e293b);box-shadow:none}
+.choiceBtn{display:flex;align-items:center;gap:10px;justify-content:flex-start;width:100%;background:linear-gradient(180deg,#21314a,#182435)}
+
+.notice{padding:10px 12px;border-radius:15px;background:rgba(7,14,27,.38);border:1px solid var(--line);color:#d0e4ff}
+.slimNotice{padding:9px 12px}
+.smallBlock{font-size:13px;color:#c8dbf6}
+.hud{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 12px;border-radius:14px;background:rgba(6,14,28,.42);border:1px solid var(--line);color:#c5dcff;font-size:13px}
+.chip b{color:white}
+.wrapHud{align-items:center}
+
+.discardCountOnly{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;background:rgba(6,14,28,.34);border:1px solid var(--line);min-height:86px}
+.discardStackIcon{width:52px;height:68px;border-radius:14px;background:linear-gradient(180deg,#12233e,#0b1629);border:1px solid rgba(255,255,255,.12);box-shadow:6px 6px 0 rgba(255,255,255,.05),12px 12px 0 rgba(255,255,255,.03);position:relative;flex:none}
+.discardStackIcon::before,.discardStackIcon::after{content:"";position:absolute;inset:0;border-radius:14px;border:1px solid rgba(255,255,255,.08)}
+.discardStackIcon::before{transform:translate(5px,5px);background:linear-gradient(180deg,#10203a,#0a1324);z-index:-1}
+.discardStackIcon::after{transform:translate(10px,10px);background:linear-gradient(180deg,#0d1a30,#08111f);z-index:-2}
+.discardMeta{display:grid;gap:2px}
+.discardBigCount{font-size:34px;font-weight:900;color:#fff;font-family:'Orbitron',sans-serif;line-height:1}
+
+.board{
+  padding:12px;
+  display:grid;
+  grid-template-rows:auto auto minmax(0,1fr) auto minmax(120px,auto);
+  gap:10px;
+  min-height:0;
+  overflow:hidden;
+}
+.opponents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-height:0}
+.playerCard{padding:10px;border-radius:20px;background:linear-gradient(180deg,rgba(17,29,53,.48),rgba(9,16,31,.56));border:1px solid var(--line);box-shadow:0 0 22px rgba(76,201,255,.05) inset;min-height:0}
+.playerCard.active{border-color:rgba(103,232,249,.55);box-shadow:0 0 0 1px rgba(103,232,249,.18),0 0 26px rgba(103,232,249,.08) inset}
+.playerTop{display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#081222;object-fit:cover}
+.smallAvatar{width:26px;height:26px}
+.name{font-weight:800;font-size:13px}
+.small{font-size:12px;color:var(--muted)}
+.score{margin-left:auto;font-weight:900;color:var(--gold);font-family:'Orbitron',sans-serif;font-size:14px}
+.trait{margin-top:8px;padding:7px 9px;border-radius:14px;background:rgba(5,12,24,.26);border:1px solid rgba(91,138,255,.18);color:#e0ebff;font-size:12px;line-height:1.2}
+.inlineTrait{display:flex;gap:8px;align-items:flex-start}
+.traitThumb{width:44px;height:64px;border-radius:10px;border:1px solid rgba(255,255,255,.12);object-fit:cover;flex:none}
+.bankPreview{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.mini{width:30px;height:42px;border-radius:9px;border:1px solid rgba(255,255,255,.13);display:flex;align-items:flex-end;justify-content:center;padding:3px;font-size:10px;font-weight:900;color:white;box-shadow:0 6px 14px rgba(0,0,0,.22);background-size:cover;background-position:center}
+
+.arena{position:relative;border-radius:26px;border:1px solid var(--line);background:radial-gradient(circle at center,rgba(52,211,153,.03),transparent 28%),radial-gradient(circle at center,rgba(76,201,255,.06),transparent 45%),linear-gradient(180deg,rgba(7,15,29,.32),rgba(5,10,20,.44));min-height:0;padding:14px 14px 12px;overflow:hidden}
+.arena::before{content:"";position:absolute;inset:18px;border-radius:999px;border:1px solid rgba(103,232,249,.09);box-shadow:0 0 40px rgba(76,201,255,.04) inset;pointer-events:none}
+.arenaLabel{position:relative;z-index:1;font-size:11px;color:#d1e8ff;text-transform:uppercase;letter-spacing:.18em}
+.playArea{position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-start;gap:10px;flex-wrap:wrap;min-height:180px;margin-top:10px;padding:4px 0}
+
+.card{
+  width:118px;
+  height:170px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.13);
+  position:relative;
+  color:white;
+  box-shadow:0 14px 30px rgba(0,0,0,.30),0 0 18px rgba(76,201,255,.08);
+  transform-origin:center bottom;
+  overflow:hidden;
+  background:#111827;
+  flex:none;
+}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 16%,transparent 78%,rgba(255,255,255,.04));pointer-events:none;z-index:2}
+.card::after{content:"";position:absolute;inset:0;border-radius:20px;box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 0 24px rgba(76,201,255,.12) inset;pointer-events:none;z-index:3}
+.card:hover{transform:translateY(-6px) scale(1.02)}
+.cardBgImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cardOverlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:8px;background:linear-gradient(180deg,rgba(3,8,18,.04) 0%,rgba(3,8,18,.00) 42%,rgba(3,8,18,.00) 64%,rgba(3,8,18,.08) 100%);z-index:1}
+.cardTop{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;font-weight:900;position:relative;z-index:1;padding:0;background:transparent}
+.cardSuit{
+  font-size:14px;
+  line-height:1.05;
+  opacity:.98;
+  max-width:calc(100% - 38px);
+  text-transform:uppercase;
+  letter-spacing:.03em;
+  color:#fff;
+  text-shadow:0 2px 6px rgba(0,0,0,.75),0 0 8px rgba(0,0,0,.55);
+  font-family:'Orbitron',sans-serif;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.cardValue{font-size:28px;line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.75),0 0 8px rgba(0,0,0,.55);font-family:'Orbitron',sans-serif;flex:none}
+.cardBottom{
+  position:relative;
+  z-index:1;
+  font-weight:900;
+  font-size:14px;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  opacity:.99;
+  color:#fff;
+  text-shadow:0 2px 6px rgba(0,0,0,.78),0 0 8px rgba(0,0,0,.55);
+  font-family:'Orbitron',sans-serif;
+  align-self:flex-start;
+  max-width:100%;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.stackCards{display:flex;gap:6px;flex-wrap:wrap}
+
+.mePanel{padding:12px;border-radius:22px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(12,24,45,.44),rgba(8,15,30,.50));box-shadow:0 0 30px rgba(76,201,255,.05) inset;min-height:0;overflow:auto}
+.meHeader{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.meName{font-size:15px;font-weight:900}
+.meScore{margin-left:auto;color:var(--gold);font-size:16px;font-weight:900}
+.myBanks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.bankStack{padding:8px;border-radius:16px;border:1px solid rgba(103,232,249,.16);background:rgba(8,16,29,.42)}
+.bankStack h4{margin:0 0 6px;font-size:11px;color:#d3e7ff;text-transform:uppercase;letter-spacing:.12em}
+
+.choices{margin-top:8px;position:relative;z-index:2}
+.choiceTitle{font-weight:900;margin-bottom:8px;color:#e5f0ff;font-family:'Orbitron',sans-serif;font-size:13px}
+.choiceGrid{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.simpleChoiceList{display:grid;gap:10px}
+.chatBox,.logBox{flex:1;min-height:0;overflow:auto;padding:10px;border-radius:18px;background:rgba(6,14,28,.30);border:1px solid var(--line)}
+.chatMsg,.logMsg{margin:0 0 7px;color:#d8e9ff;font-size:14px}
+.chatMsg b,.logMsg b{color:var(--text)}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;position:relative;z-index:3}
+
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-20px);background:rgba(5,12,24,.95);color:#fff;border:1px solid var(--line2);padding:11px 14px;border-radius:14px;z-index:999;opacity:0;pointer-events:none;transition:.2s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.winScreen,.overlay{position:fixed;inset:0;display:none;place-items:center;background:rgba(1,4,14,.86);backdrop-filter:blur(10px);padding:20px;z-index:1000}
+.winScreen.show,.overlay.show{display:grid}
+.winCard,.overlayCard{width:min(760px,100%);padding:30px 30px 24px;border-radius:28px;background:linear-gradient(180deg,rgba(5,9,24,.72),rgba(4,8,20,.84)),url('/overlay-bg-cyberpunk.png') center/cover no-repeat;border:1px solid rgba(110,179,255,.30);box-shadow:0 30px 90px rgba(0,0,0,.60),0 0 0 1px rgba(140,220,255,.07) inset,0 0 34px rgba(86,160,255,.18);text-align:center;overflow:hidden;position:relative}
+.winCard::before,.overlayCard::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,4,16,.36),rgba(1,4,16,.58)),radial-gradient(circle at top left,rgba(229,0,255,.12),transparent 26%),radial-gradient(circle at top right,rgba(70,164,255,.14),transparent 24%),radial-gradient(circle at bottom center,rgba(90,0,160,.10),transparent 30%);pointer-events:none}
+.winCard::after,.overlayCard::after{content:'';position:absolute;inset:12px;border-radius:22px;border:1px solid rgba(145,211,255,.10);pointer-events:none}
+.winCard > *,.overlayCard > *{position:relative;z-index:1}
+.overlayCard.wide{width:min(980px,100%)}
+.overlayTop{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px}
+.overlayTop h2{margin:0;font-size:clamp(28px,4vw,46px);font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#9de3ff;text-shadow:0 0 12px rgba(56,189,248,.38),0 0 28px rgba(56,189,248,.18)}
+.overlayRule{height:2px;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(111,183,255,.75),transparent);margin:10px 0 22px}
+.overlayActions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.overlayCloseBtn{min-width:220px;border:none;border-radius:14px;padding:13px 20px;cursor:pointer;color:#e9efff;font-size:14px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(180deg,rgba(127,77,255,.88),rgba(76,29,149,.92));box-shadow:0 14px 30px rgba(76,29,149,.36),0 0 24px rgba(168,85,247,.18) inset}
+.overlayCloseBtn.darkAlt{background:linear-gradient(180deg,rgba(44,88,160,.88),rgba(28,51,102,.94));box-shadow:0 14px 30px rgba(28,51,102,.32),0 0 24px rgba(59,130,246,.12) inset}
+.rank{display:grid;gap:10px;margin-top:18px}
+.rankRow{display:flex;justify-content:space-between;padding:12px 14px;border-radius:14px;background:rgba(5,12,24,.58);border:1px solid rgba(126,181,255,.18)}
+
+.traitGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.traitPickGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.traitPlayerPanel{padding:16px 16px 18px;border-radius:18px;border:1px solid rgba(133,199,255,.16);background:linear-gradient(180deg,rgba(7,11,28,.68),rgba(5,9,22,.78));text-align:left;box-shadow:0 8px 30px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.03) inset}
+.traitPlayerPanel .playerTop{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(122,173,255,.22)}
+.traitPlayerPanel .name{font-size:16px;font-weight:900;color:#eef6ff}
+.traitPlayerPanel .small{color:#8ecbff;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.traitCard{padding:0;border-radius:16px;border:1px solid rgba(114,182,255,.16);background:transparent;display:block;cursor:pointer;text-align:left;height:100%;box-shadow:none}
+.traitCard:hover{transform:translateY(-2px)}
+.traitImg{width:116px;height:152px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.25);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.traitMetaWrap{display:grid;grid-template-columns:116px 1fr;gap:14px;align-items:start;padding:2px}
+.traitMeta{display:grid;gap:8px;padding-top:6px}
+.traitName{font-size:18px;font-weight:900;color:#eef5ff}
+.traitSuit{font-size:12px;color:#8fd0ff;text-transform:uppercase;letter-spacing:.14em}
+.traitDesc{font-size:15px;line-height:1.22;color:#d8e7ff}
+.oracleCardPanel{width:min(920px,100%)}
+.oracleHint{margin-bottom:16px;color:#dcecff;font-size:18px}
+.oracleCards{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.ghostBtn{display:none}
+.danger{color:var(--danger)}
+.ok{color:var(--ok)}
+
+@media (max-width:1400px){
+  body{overflow:auto}
+  .appShell{height:auto;min-height:100vh}
+  .topgrid.compactLayout{grid-template-columns:1fr}
+  .leftcol,.rightcol{grid-template-rows:auto}
+  .rightcol{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .traitGrid{grid-template-columns:1fr}
+  .overlayCard.wide{padding:24px 18px 22px}
+  .opponents{grid-template-columns:1fr}
+  .playArea{min-height:160px}
+  .title{font-size:30px}
+  .card{width:102px;height:148px}
+  .cardSuit,.cardBottom{font-size:12px}
+  .cardValue{font-size:24px}
+}
+
+/* compact gameplay and popup interactions */
+.topgrid.compactLayout{grid-template-columns:300px minmax(0,1fr) 320px;min-height:0}
+.leftcol,.rightcol,.board{min-height:0}
+.board{padding:12px;display:grid;grid-template-rows:auto auto minmax(210px,1fr) auto minmax(150px,auto);gap:10px}
+.opponents{max-height:162px;overflow:auto}
+.rightcol{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.rightcol .panel{display:flex;flex-direction:column;min-height:0}
+.chatBox,.logBox{min-height:0}
+.arena{padding:12px 12px 10px}
+.playArea{gap:8px;min-height:150px;align-content:flex-start;padding:2px 0 0}
+.card{width:98px;height:142px;border-radius:18px}
+.cardTop.compactTop{justify-content:flex-end;align-items:flex-start;min-height:28px}
+.cardSuit{display:none}
+.cardValue{font-size:26px;line-height:1;padding:2px 4px 0 0}
+.cardBottom{font-size:12px;letter-spacing:.02em}
+.choiceGrid.popupChoiceGrid{justify-content:center;gap:10px;max-height:56vh;overflow:auto;padding:2px}
+.popupChoiceWrap{display:grid;gap:6px;justify-items:center}
+.popupChoiceOwner{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.06em;color:#8fd0ff;text-transform:uppercase}
+#choices{display:none !important}
+#interactionButtons .simpleChoiceList,.simpleChoiceList{width:100%;max-width:420px;margin:0 auto}
+.choiceBtn{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(111,183,255,.25);background:rgba(8,16,30,.7);color:#eff6ff;border-radius:14px;padding:12px 14px;cursor:pointer;font-family:'Orbitron',sans-serif}
+.choiceBtn:hover{transform:translateY(-1px)}
+.oracleCards .card,.popupChoiceGrid .card{cursor:pointer}
+.oracleCards .card:hover,.popupChoiceGrid .card:hover{transform:translateY(-4px) scale(1.02)}
+.tinyBtn{border:none;border-radius:12px;padding:8px 12px;background:rgba(47,99,197,.88);color:#eff6ff;font-family:'Orbitron',sans-serif;font-size:11px;cursor:pointer}
+.avatarGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.avatarChoice{display:grid;gap:8px;justify-items:center;padding:12px;border-radius:16px;border:1px solid rgba(111,183,255,.18);background:rgba(6,12,26,.55);color:#eef5ff;cursor:pointer}
+.avatarChoice img{width:72px;height:72px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
+.avatarChoice span{font-family:'Orbitron',sans-serif;font-size:11px}
+.avatarChoice.active{border-color:#8fd0ff;box-shadow:0 0 0 1px rgba(143,208,255,.25) inset,0 0 20px rgba(56,189,248,.15)}
+.setupOnly .board,.setupOnly .rightcol{opacity:.55;filter:saturate(.75)}
+.setupOnly .board .controls,.setupOnly .board .arena,.setupOnly .mePanel{opacity:.9}
+@media (max-width:1550px){
+  .topgrid.compactLayout{grid-template-columns:280px minmax(0,1fr) 300px}
+  .card{width:90px;height:132px}
+}
+@media (max-width:1400px){
+  .topgrid.compactLayout{grid-template-columns:1fr}
+  .rightcol{grid-template-rows:auto auto}
+  .board{grid-template-rows:auto auto auto auto auto}
+  .playArea{min-height:140px}
+}
+
+
+/* avatars and opponent cards */
+.bankPreview.opponentBankPreview{
+  margin-top:10px;
+  min-height:52px;
+  padding:8px;
+  border-radius:14px;
+  border:1px solid rgba(103,232,249,.14);
+  background:rgba(8,16,29,.30);
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.muted{opacity:.75}
+.smallAvatar{width:28px;height:28px;border-radius:999px;margin-right:8px}
+.avatarGrid{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));max-height:55vh;overflow:auto}
+.avatarChoice img{
+  width:84px;
+  height:84px;
+  object-fit:cover;
+  box-shadow:0 10px 25px rgba(0,0,0,.35), 0 0 0 1px rgba(143,208,255,.18) inset;
+}
+.modalPlayArea{
+  width:100%;
+  margin:0 0 14px;
+  padding:12px;
+  border-radius:18px;
+  border:1px solid rgba(111,183,255,.16);
+  background:rgba(6,12,26,.45);
+}
+.modalPlayAreaTitle{
+  font-family:'Orbitron',sans-serif;
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#9edbff;
+  margin:0 0 10px;
+}
+.modalPlayAreaCards{
+  justify-content:center;
+}
+.interactionCardPanel{
+  max-height:min(88vh,980px);
+  overflow:auto;
+}
+#interactionChoices{
+  display:grid;
+  gap:14px;
+}
+.choiceGrid.popupChoiceGrid{
+  width:100%;
+}
+
+
+/* deck in arena + improved bank layout */
+.arena{
+  padding-left: 190px;
+}
+.arenaDeck{
+  position:absolute;
+  left:18px;
+  top:34px;
+  width:150px;
+  display:grid;
+  gap:10px;
+  justify-items:center;
+  z-index:2;
+}
+.deckButton{
+  width:112px;
+  height:158px;
+  border:none;
+  background:transparent;
+  padding:0;
+  cursor:pointer;
+  border-radius:22px;
+  box-shadow:0 0 0 1px rgba(103,232,249,.18), 0 18px 40px rgba(0,0,0,.35);
+  overflow:hidden;
+  transition:transform .18s ease, filter .18s ease, opacity .18s ease;
+}
+.deckButton img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.deckButton.clickable:hover{transform:translateY(-4px) scale(1.02);filter:brightness(1.08)}
+.deckButton:disabled{cursor:not-allowed;opacity:.7}
+.deckButton.drawing{
+  animation:deckPulse .5s ease;
+}
+@keyframes deckPulse{
+  0%{transform:scale(1) rotate(0)}
+  35%{transform:scale(1.04) rotate(-5deg)}
+  70%{transform:scale(.98) rotate(4deg)}
+  100%{transform:scale(1) rotate(0)}
+}
+.arenaDeckCount{
+  padding:8px 14px;
+  border-radius:16px;
+  background:rgba(7,14,27,.72);
+  border:1px solid rgba(103,232,249,.24);
+  font-family:'Orbitron',sans-serif;
+  font-size:13px;
+  color:#eaf4ff;
+}
+.fxLayer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1200;
+}
+.fxCard{
+  position:fixed;
+  width:90px;
+  height:128px;
+  transition:transform .72s cubic-bezier(.2,.7,.1,1), opacity .72s ease;
+}
+.fxCard .card{
+  width:100%;
+  height:100%;
+}
+
+.mePanel{
+  overflow-x:hidden;
+}
+.myBanks.fixedBankGrid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+  margin-top:10px;
+}
+.bankStack{
+  min-height:106px;
+}
+.bankStack h4{
+  font-size:10px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.bankStack.empty{
+  border-style:dashed;
+  opacity:.95;
+}
+.emptyDash{
+  font-family:'Orbitron',sans-serif;
+  color:#a9bdd8;
+  font-size:20px;
+  line-height:1;
+  padding:8px 0 0;
+}
+.ownBankCards{
+  min-height:64px;
+  align-items:flex-end;
+}
+.largeMini{
+  width:42px;
+  height:60px;
+  border-radius:12px;
+  padding:4px;
+}
+.largeMini .miniValue{
+  font-size:28px;
+}
+.mini{
+  position:relative;
+  overflow:visible;
+}
+.mini .miniValue{
+  font-family:'Orbitron',sans-serif;
+  font-size:18px;
+  line-height:1;
+  text-shadow:0 2px 6px rgba(0,0,0,.78),0 0 8px rgba(0,0,0,.6);
+}
+.hoverLossMini::after{
+  content:attr(data-loss);
+  position:absolute;
+  left:50%;
+  bottom:calc(100% + 6px);
+  transform:translateX(-50%) translateY(4px);
+  opacity:0;
+  pointer-events:none;
+  padding:4px 7px;
+  border-radius:999px;
+  background:rgba(5,12,24,.96);
+  border:1px solid rgba(255,191,60,.38);
+  color:#ffbf3c;
+  font-family:'Orbitron',sans-serif;
+  font-size:12px;
+  white-space:nowrap;
+  transition:opacity .12s ease, transform .12s ease;
+}
+.hoverLossMini:hover::after{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+.opponentBankPreview .mini{
+  width:34px;
+  height:48px;
+}
+.opponentBankPreview .mini .miniValue{
+  font-size:17px;
+}
+.inlineTrait{
+  margin-top:8px;
+  min-height:64px;
+  font-size:12px;
+}
+.inlineTrait b{
+  font-size:14px;
+}
+.noTraitState{
+  justify-content:flex-start;
+}
+.traitThumb{
+  width:52px;
+  height:74px;
+  object-fit:cover;
+}
+.overlayTop h2{
+  font-size:clamp(24px,3.2vw,38px);
+}
+.traitName{
+  font-size:18px;
+}
+.traitDesc{
+  font-size:13px;
+  line-height:1.25;
+}
+.traitPlayerPanel .name{
+  font-size:16px;
+}
+
+@media (max-width:1550px){
+  .arena{padding-left:172px}
+  .arenaDeck{left:14px;width:138px}
+  .deckButton{width:100px;height:142px}
+}
+
+
+/* compact final adjustments */
+.board{grid-template-rows:auto auto minmax(165px,1fr) auto minmax(56px,auto);gap:8px}
+.controls{gap:8px}
+.btn{padding:9px 14px;font-size:13px}
+.arena{padding:8px 10px 8px 10px !important;padding-left:146px !important}
+.arenaLabel{font-size:10px;letter-spacing:.14em}
+.playArea{min-height:118px;gap:7px;margin-top:4px}
+.arenaDeck{left:10px;top:22px;width:116px;gap:6px}
+.deckButton{width:84px;height:118px;border-radius:16px}
+.arenaDeckCount{padding:6px 10px;font-size:11px}
+.mePanel{padding:8px;overflow:hidden}
+.meHeader{gap:8px}
+.meName{font-size:13px}
+.meScore{font-size:14px}
+.inlineTrait{margin-top:6px;min-height:46px;font-size:11px;padding:6px 8px}
+.inlineTrait b{font-size:12px}
+.traitThumb{width:34px;height:48px;border-radius:8px;object-fit:contain;background:rgba(0,0,0,.2)}
+.myBanks.fixedBankGrid{gap:8px;margin-top:8px}
+.bankStack{padding:6px 7px;min-height:78px;border-radius:14px}
+.bankStack h4{margin:0 0 4px;font-size:9px;letter-spacing:.08em}
+.ownBankCards{min-height:44px;align-items:flex-end;gap:4px}
+.largeMini{width:34px;height:48px;border-radius:10px;padding:3px}
+.largeMini .miniValue{font-size:20px}
+.opponentBankPreview .mini{width:31px;height:44px}
+.opponentBankPreview .mini .miniValue{font-size:15px}
+.emptyDash{font-size:17px;padding-top:4px}
+.popupChoiceOwner{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px}
+.lossPill{display:inline-flex;align-items:center;justify-content:center;min-width:28px;padding:2px 7px;border-radius:999px;background:rgba(5,12,24,.96);border:1px solid rgba(255,191,60,.38);color:#ffbf3c;font-family:'Orbitron',sans-serif;font-size:11px;line-height:1}
+.traitPlayerPanel{padding:12px 12px 14px}
+.traitPlayerPanel .playerTop{margin-bottom:8px;padding-bottom:8px}
+.traitImg{width:88px;height:122px;object-fit:contain;border-radius:10px;background:rgba(3,8,18,.35)}
+.traitMetaWrap{grid-template-columns:88px 1fr;gap:12px;padding:0}
+.traitMeta{gap:5px;padding-top:2px}
+.traitName{font-size:15px}
+.traitSuit{font-size:10px}
+.traitDesc{font-size:12px;line-height:1.18}
+.hoverLossMini::after,.hoverLossMini:hover::after{display:none !important}
+@media (max-width:1550px){
+  .board{grid-template-rows:auto auto minmax(156px,1fr) auto minmax(52px,auto)}
+  .arena{padding-left:136px !important}
+  .arenaDeck{width:108px}
+  .deckButton{width:78px;height:112px}
+}
+
+
+/* tactical mermaid overlay + compact bank refinements */
+.mePanel{padding:6px !important;overflow:hidden !important}
+.meHeader{gap:6px;align-items:center}
+.meName{font-size:12px !important}
+.meScore{font-size:13px !important}
+.inlineTrait{margin-top:5px;min-height:40px;font-size:10px;padding:5px 7px}
+.inlineTrait b{font-size:11px}
+.traitThumb{width:30px;height:44px;border-radius:7px;object-fit:contain;background:rgba(0,0,0,.2)}
+.myBanks.fixedBankGrid{gap:6px !important;margin-top:6px !important}
+.bankStack{padding:5px 6px !important;min-height:70px !important}
+.bankStack h4{font-size:8px !important;letter-spacing:.06em}
+.ownBankCards{min-height:38px !important;gap:3px !important}
+.largeMini{width:32px !important;height:46px !important;padding:2px !important;border-radius:9px !important}
+.largeMini .miniValue{font-size:22px !important}
+.opponentBankPreview .mini{width:36px;height:50px}
+.opponentBankPreview .mini .miniValue{font-size:19px}
+.traitPlayerPanel{padding:10px 12px 12px !important}
+.traitPlayerPanel .playerTop{margin-bottom:7px !important;padding-bottom:7px !important}
+.traitImg{width:100px !important;height:140px !important;object-fit:contain !important;background:rgba(3,8,18,.24) !important}
+.traitMetaWrap{grid-template-columns:100px 1fr !important;gap:12px !important;align-items:center}
+.traitName{font-size:16px !important}
+.traitDesc{font-size:13px !important;line-height:1.22 !important}
+.traitSuit{font-size:10px !important}
+#interactionOverlay .overlayCard.wide{width:min(1180px,96vw)}
+.modalTacticalSection{margin-top:12px;padding-top:8px;border-top:1px solid rgba(122,173,255,.16)}
+.tacticalOpponentGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:8px}
+.tacticalOpponentCard{padding:10px;border-radius:14px;border:1px solid rgba(114,182,255,.16);background:linear-gradient(180deg,rgba(7,11,28,.58),rgba(5,9,22,.72))}
+.tacticalOpponentTop{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.tacticalPreviewBank{min-height:52px;justify-content:flex-start}
+.mermaidChoiceGrid{justify-content:center;gap:10px}
+@media (max-width:1200px){
+  .tacticalOpponentGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.plundererChoiceList{max-width:860px !important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.plundererChoiceBtn{display:block !important;text-align:left !important;padding:12px !important}
+.plundererChoiceHeader{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.plundererChoiceIdentity{display:flex;align-items:center;gap:10px;min-width:0}
+.plundererChoiceIdentity .name{font-size:15px}
+.plundererChoiceIdentity .small{font-size:11px;color:#8fd0ff}
+.plundererChoiceBadge{display:inline-flex;align-items:center;justify-content:center;min-width:42px;padding:5px 10px;border-radius:999px;background:rgba(5,12,24,.96);border:1px solid rgba(255,191,60,.38);color:#ffbf3c;font-family:'Orbitron',sans-serif;font-size:13px;line-height:1}
+.plundererChoiceBtn .tacticalPreviewBank{min-height:56px}
+@media (max-width:700px){.plundererChoiceList{grid-template-columns:1fr}}
+
+/* --- stronger overlays + heavier FX pass --- */
+#oracleOverlay .overlayCard,
+#interactionOverlay .overlayCard.wide{width:min(1560px,98vw)!important;max-height:94vh;overflow:auto}
+#oracleOverlay .overlayCard{width:min(1560px,98vw)!important;max-height:94vh;overflow:auto}
+#interactionChoices{display:block}
+.megaOverlayLayout{display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr) minmax(260px,320px);gap:16px;align-items:start}
+.overlaySideSection,.overlayMainPanel,.overlaySidePanel,.sidebarPlayerCard,.targetOwnerCard{border-radius:18px;border:1px solid rgba(114,182,255,.16);background:linear-gradient(180deg,rgba(7,11,28,.72),rgba(5,9,22,.86));box-shadow:0 8px 26px rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,255,255,.02)}
+.overlaySideSection{display:grid;gap:12px;background:none;border:none;box-shadow:none}
+.overlayMainPanel,.overlaySidePanel,.sidebarPlayerCard,.targetOwnerCard{padding:12px}
+.sidebarPlayerHead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sidebarSectionTitle,.sidebarBankTitle{font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9edbff;margin:0 0 10px}
+.overlayMiniCardRow{display:flex;flex-wrap:wrap;gap:6px;min-height:56px}
+.overlayOwnBankGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.overlayOwnBankGrid .bankStack{min-height:74px !important}
+.overlayOpponentList{display:grid;gap:10px;max-height:68vh;overflow:auto;padding-right:4px}
+.sidebarPlayerCard.compact .opponentBankPreview .mini{width:32px;height:46px}
+.sidebarTrait{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:8px 10px;border-radius:12px;background:rgba(5,12,24,.55);font-size:12px;color:#d6e9ff}
+.sidebarTrait span{opacity:.7;text-transform:uppercase;letter-spacing:.08em}
+.centeredChoiceGrid{justify-content:flex-start;align-content:flex-start;display:flex;flex-wrap:wrap;gap:10px;max-height:none;overflow:visible}
+.compactTargetPanel{min-height:100%}
+.targetByOwnerGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.targetOwnerHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(114,182,255,.12)}
+.targetOwnerCards{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start}
+.targetChoiceCard{display:grid;gap:6px;justify-items:center}
+.oracleBigCards{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;min-height:180px}
+.oracleBigCards .card{width:126px;height:182px}
+.fxCard{position:fixed;width:104px;height:150px;transition:transform 1.02s cubic-bezier(.14,.9,.08,1),opacity .98s ease;filter:drop-shadow(0 18px 34px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(111,183,255,.32));z-index:1400}
+.fxCard::before{content:'';position:absolute;inset:-12px;border-radius:26px;background:radial-gradient(circle,rgba(145,211,255,.4),transparent 65%);opacity:.95;pointer-events:none}
+.fxCard .card{width:100%;height:100%;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 30px rgba(120,180,255,.24)}
+.drawGhost{transition:transform 1.12s cubic-bezier(.1,.92,.08,1),opacity 1.08s ease}
+.drawGhost.flipReveal::before{background:radial-gradient(circle,rgba(255,214,102,.45),transparent 65%)}
+.bankGhost::before{background:radial-gradient(circle,rgba(168,85,247,.4),transparent 65%)}
+.discardGhost::before{background:radial-gradient(circle,rgba(255,112,112,.38),transparent 65%)}
+.deckButton.clickable:hover{transform:translateY(-6px) scale(1.04);filter:brightness(1.14) saturate(1.2)}
+.deckButton.drawing{animation:deckPulseHeavy .72s ease}
+@keyframes deckPulseHeavy{0%{transform:scale(1) rotate(0)}20%{transform:scale(1.08) rotate(-8deg)}45%{transform:scale(.96) rotate(6deg)}70%{transform:scale(1.05) rotate(-4deg)}100%{transform:scale(1) rotate(0)}}
+@media (max-width:1300px){.megaOverlayLayout{grid-template-columns:1fr}.overlayOpponentList{max-height:none}}
+
+.actionFocusPanel{display:grid;gap:12px;align-content:start}
+.overlayTopPlayArea{justify-content:center;min-height:98px;padding:8px 10px;border-radius:16px;border:1px solid rgba(114,182,255,.12);background:rgba(4,8,24,.36)}
+.oraclePlayAreaTop .miniCard,.overlayTopPlayArea .miniCard{transform:scale(1.02)}
+.subSectionTitle{margin-top:4px}
+.compactGroupedTargets{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.targetOwnerCards{display:flex;flex-wrap:wrap;gap:8px}
+.targetChoiceCard{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+#oracleOverlay .overlayCard,
+#interactionOverlay .overlayCard.wide{overflow:hidden}
+.overlayOpponentList{max-height:70vh;overflow:auto}
+.endGameControls{display:grid;grid-template-columns:minmax(160px,220px) auto;gap:12px;align-items:end}
+.endVariantPicker{display:grid;gap:6px;color:var(--text);font-weight:700;text-align:left}
+.endVariantPicker select{height:46px;border-radius:14px;border:1px solid rgba(114,182,255,.22);background:rgba(5,10,26,.95);color:var(--text);padding:0 12px;font:inherit}
+.drawGhost{transition:transform 1.36s cubic-bezier(.08,.96,.04,1),opacity 1.22s ease !important}
+.drawGhost.flipReveal::after{content:'';position:absolute;inset:-16px;border-radius:28px;border:2px solid rgba(255,221,120,.35);box-shadow:0 0 28px rgba(255,221,120,.4),0 0 55px rgba(121,184,255,.18);animation:fxPulse .4s ease-out 1}
+.bankGhost{transition:transform 1.24s cubic-bezier(.08,.94,.1,1),opacity 1.08s ease !important}
+.discardGhost{transition:transform 1.18s cubic-bezier(.12,.92,.08,1),opacity 1.02s ease !important}
+@keyframes fxPulse{0%{transform:scale(.7);opacity:.15}60%{opacity:1}100%{transform:scale(1.08);opacity:0}}
+
+
+/* --- cinematic AAA FX pass --- */
+.megaOverlayLayout.singleFocus{grid-template-columns:minmax(260px,320px) minmax(0,1fr)}
+.actionCardStage{display:grid;justify-items:center;align-content:start;gap:14px;min-height:200px}
+.mapActionPanel .actionCardStage,.oracleMainPanel .actionCardStage{padding-top:2px}
+.compactGroupedTargets{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.targetOwnerCard{padding:10px;display:grid;gap:8px}
+.targetOwnerHead{margin-bottom:4px}
+.targetOwnerCards{gap:8px}
+.overlayOpponentList{gap:8px}
+.overlayMainPanel{min-height:calc(94vh - 180px)}
+.overlayMiniCardRow.overlayTopPlayArea{min-height:112px}
+#interactionOverlay .overlayCard.wide,#oracleOverlay .overlayCard{max-height:96vh;overflow:hidden}
+#interactionChoices,#oracleCards{max-height:calc(96vh - 90px);overflow:auto;padding-right:4px}
+.fxCard{will-change:transform,opacity,filter;transform-style:preserve-3d;pointer-events:none}
+.fxCard::after{content:'';position:absolute;inset:-8px;border-radius:24px;box-shadow:0 0 0 rgba(255,255,255,0);pointer-events:none}
+.drawGhost{filter:drop-shadow(0 24px 38px rgba(0,0,0,.62)) drop-shadow(0 0 24px rgba(123,189,255,.58)) drop-shadow(0 0 48px rgba(255,214,112,.24)) !important}
+.bankGhost{filter:drop-shadow(0 24px 38px rgba(0,0,0,.62)) drop-shadow(0 0 26px rgba(178,110,255,.52)) drop-shadow(0 0 52px rgba(139,92,246,.22)) !important}
+.discardGhost{filter:drop-shadow(0 24px 38px rgba(0,0,0,.62)) drop-shadow(0 0 24px rgba(255,94,94,.52)) drop-shadow(0 0 52px rgba(255,132,56,.2)) !important}
+.fxBurst{position:fixed;width:12px;height:12px;border-radius:999px;pointer-events:none;z-index:1450;transform:translate(-50%,-50%)}
+.fxBurst::before,.fxBurst::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:999px}
+.fxBurst::before{width:28px;height:28px;border:2px solid rgba(255,255,255,.4);animation:impactRing .68s ease-out forwards}
+.fxBurst::after{width:10px;height:10px;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0));box-shadow:0 0 28px rgba(255,255,255,.65);animation:impactFlash .52s ease-out forwards}
+.fxBurst.draw::before,.fxBurst.deck::before{border-color:rgba(255,223,129,.58);box-shadow:0 0 32px rgba(255,223,129,.3)}
+.fxBurst.bank::before{border-color:rgba(172,111,255,.58);box-shadow:0 0 32px rgba(172,111,255,.28)}
+.fxBurst.discard::before{border-color:rgba(255,112,112,.58);box-shadow:0 0 32px rgba(255,112,112,.28)}
+@keyframes impactRing{0%{width:18px;height:18px;opacity:1}100%{width:170px;height:170px;opacity:0}}
+@keyframes impactFlash{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(-50%,-50%) scale(5);opacity:0}}
+
+
+/* --- bugfix compactness + button visibility --- */
+.compactActionPanel{min-height:auto !important}
+.compactActionPanel .actionCardStage{min-height:auto !important;padding-bottom:8px}
+.compactActionPanel .targetByOwnerGrid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+#oracleOverlay .overlayCard{max-height:88vh !important}
+#oracleCards{max-height:calc(88vh - 170px) !important}
+#oracleOverlay .overlayActions{position:sticky;bottom:0;padding-top:10px;padding-bottom:4px;background:linear-gradient(180deg,rgba(7,11,28,0),rgba(7,11,28,.96) 28%,rgba(7,11,28,.98));z-index:3}
+#oracleOverlay .overlayTop,#oracleOverlay .oracleHint{position:relative;z-index:2}
+#oracleOverlay .overlayMiniCardRow.overlayTopPlayArea{min-height:92px}
+#oracleOverlay .oracleBigCards .card{width:116px;height:168px}
+#interactionOverlay .overlayCard.wide{max-height:90vh !important}
+#interactionChoices{max-height:calc(90vh - 150px) !important}
+.endGameControls #newGameBtn{display:inline-flex}
+
+
+/* final polish pass */
+#playArea .card[data-reveal-pending="1"]{opacity:0!important;transform:scale(.78)!important}
+#playArea .card.reveal-live-card{animation:liveCardReveal .45s cubic-bezier(.18,.9,.2,1)}
+@keyframes liveCardReveal{0%{opacity:.15;transform:scale(.88)}55%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+.cannonCompactPanel .overlayTopPlayArea{min-height:132px;padding:12px 14px}
+.cannonCompactPanel .overlayTopPlayArea .largeMini{width:58px!important;height:82px!important;padding:5px!important;border-radius:14px!important}
+.cannonCompactPanel .overlayTopPlayArea .largeMini .miniValue{font-size:34px!important}
+.cannonCompactPanel .actionCardStage{gap:10px}
+.cannonCompactPanel .targetByOwnerGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.cannonCompactPanel .targetOwnerCard{padding:10px;gap:6px}
+.cannonCompactPanel .targetOwnerHead{margin-bottom:4px;padding-bottom:6px}
+.cannonCompactPanel .targetOwnerHead .name{font-size:14px}
+.cannonCompactPanel .targetOwnerHead .small{font-size:11px}
+.cannonCompactPanel .targetOwnerCards{gap:6px}
+.cannonCompactPanel .targetOwnerCards .card{width:92px;height:132px}
+.cannonCompactPanel .popupChoiceOwner{font-size:10px;gap:4px}
+.cannonCompactPanel .lossPill{min-width:24px;padding:2px 6px;font-size:10px}
+.compactActionPanel .sidebarSectionTitle.subSectionTitle{margin-top:0}
+#interactionOverlay .overlayCard.wide{max-height:86vh!important}
+#interactionChoices{max-height:calc(86vh - 138px)!important}
+.fxBurst{z-index:1600}
+.fxBurst::before{animation:impactRing 1.0s ease-out forwards}
+.fxBurst::after{animation:impactFlash .72s ease-out forwards}
+.drawGhost{transition:transform 1.8s cubic-bezier(.08,.96,.04,1),opacity 1.5s ease!important}
+.bankGhost{transition:transform 1.5s cubic-bezier(.08,.94,.1,1),opacity 1.3s ease!important}
+.discardGhost{transition:transform 1.45s cubic-bezier(.12,.92,.08,1),opacity 1.22s ease!important}
+@media (max-width:1400px){.cannonCompactPanel .targetByOwnerGrid{grid-template-columns:1fr}}

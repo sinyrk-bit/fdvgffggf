@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dead Man's Draw Online</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+  <div class="wrap appShell">
+    <div class="hero">
+      <div>
+        <div class="title"><span>Dead Man's Draw</span> Online</div>
+        <div class="sub">Für Özkan, weil ich es kann!!</div>
+      </div>
+      <div class="badge">Online • 2–4 Spieler</div>
+    </div>
+
+    <div class="topgrid compactLayout">
+      <div class="leftcol">
+        <div class="panel pad stack">
+          <input id="name" placeholder="Dein Name" maxlength="20" />
+          <button class="btn" id="createBtn">Raum erstellen</button>
+          <input id="roomCode" placeholder="Raumcode" />
+          <button class="btn dark" id="joinBtn">Raum beitreten</button>
+          <button class="btn dark" id="renameBtn">Name ändern</button>
+          <button class="btn dark" id="openAvatarBtn">Avatar wählen</button>
+          <div class="notice" id="inviteBox">Erstelle einen Raum oder tritt einem bei.</div>
+        </div>
+
+        <div class="panel pad">
+          <div class="panelTitle">Ablagestapel</div>
+          <div class="discardCountOnly">
+            <div class="discardStackIcon" aria-hidden="true"></div>
+            <div class="discardMeta">
+              <div class="small">Karten im Ablagestapel</div>
+              <div class="discardBigCount" id="discardCount">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel pad stack">
+          <div class="panelTitle">Regeln</div>
+          <label class="fieldLabel">Regelset</label>
+          <select id="rulesetSelect">
+            <option value="classic">Original</option>
+            <option value="mermaid">Meerjungfrau-Variante</option>
+          </select>
+          <label class="fieldLabel">Trait-Pool</label>
+          <select id="traitPoolSelect">
+            <option value="official">Offiziell</option>
+                      </select>
+          <div class="notice smallBlock">Der Host steuert diese Einstellungen vor dem Start.</div>
+        </div>
+      </div>
+
+      <div class="panel board">
+        <div class="hud wrapHud">
+          <div class="chip">Raum: <b id="roomId">-</b></div>
+          <div class="chip">Status: <b id="status">Lobby</b></div>
+                    <div class="chip">Regeln: <b id="rulesetLabel">Original</b></div>
+          <div class="chip">Traits: <b id="traitPoolLabel">Gemischt</b></div>
+        </div>
+
+        <div class="opponents" id="opponents"></div>
+
+        <div class="arena">
+          <div class="arenaLabel">Spielbereich</div>
+          <div class="arenaDeck" id="arenaDeck">
+            <button class="deckButton" id="arenaDeckBtn" type="button" aria-label="Karte ziehen">
+              <img class="deckButtonImg" src="/assets/cards/deck_back.png" alt="Deck">
+            </button>
+            <div class="arenaDeckCount">Deck: <b id="arenaDeckCount">0</b></div>
+          </div>
+          <div class="playArea" id="playArea"></div>
+          <div class="choices" id="choices"></div>
+          <div class="notice slimNotice" id="pendingInfo">Ziehe Karten, aber buste nicht.</div>
+        </div>
+        <div class="fxLayer" id="fxLayer"></div>
+
+        <div class="controls">
+          <button class="btn gold" id="startBtn">Spiel starten</button>
+          <button class="btn" id="drawBtn">Karte ziehen</button>
+          <button class="btn dark" id="bankBtn">Banken</button>
+          <button class="btn dark" id="showTraitsBtn">Traits anzeigen</button>
+        </div>
+
+        <div class="mePanel" id="mePanel"></div>
+      </div>
+
+      <div class="rightcol">
+        <div class="panel pad">
+          <div class="panelTitle">Chat</div>
+          <div class="chatBox" id="chat"></div>
+          <div class="stack" style="margin-top:10px">
+            <input id="chatInput" placeholder="Nachricht eingeben" />
+            <button class="btn dark" id="sendChatBtn">Senden</button>
+          </div>
+        </div>
+        <div class="panel pad">
+          <div class="panelTitle">Log</div>
+          <div class="logBox" id="log"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="oracleOverlay">
+    <div class="overlayCard oracleCardPanel">
+      <div class="overlayTop"><h2>Orakel</h2></div>
+      <div class="overlayRule"></div>
+      <div class="oracleHint">Nur du siehst die nächsten Karten.</div>
+      <div class="oracleCards" id="oracleCards"></div>
+      <div class="overlayActions oracleActions">
+        <button class="overlayCloseBtn darkAlt" id="oracleContinueBtn">Weiter ziehen</button>
+        <button class="overlayCloseBtn" id="oracleBankBtn">Banken</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="overlay" id="interactionOverlay">
+    <div class="overlayCard wide interactionCardPanel">
+      <div class="overlayTop"><h2 id="interactionTitle">Interaktion</h2></div>
+      <div class="overlayRule"></div>
+      <div class="oracleHint" id="interactionHint"></div>
+      <div class="choiceGrid popupChoiceGrid" id="interactionChoices"></div>
+      <div class="simpleChoiceList" id="interactionButtons"></div>
+      <div class="overlayActions">
+        <button class="overlayCloseBtn darkAlt" id="interactionCloseBtn">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="traitOverlay">
+    <div class="overlayCard wide">
+      <div class="overlayTop">
+        <h2>Trait-Übersicht</h2>
+        <button class="ghostBtn" id="closeTraitOverlay">Schließen</button>
+      </div>
+      <div class="overlayRule"></div>
+      <div class="traitGrid" id="traitGrid"></div>
+      <div class="overlayActions">
+        <button class="overlayCloseBtn" id="closeTraitOverlayBottom">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="pickTraitOverlay">
+    <div class="overlayCard wide">
+      <div class="overlayTop">
+        <h2>Wähle deinen Trait</h2>
+      </div>
+      <div class="overlayRule"></div>
+      <div class="traitPickGrid" id="traitPickGrid"></div>
+    </div>
+  </div>
+
+  
+  <div class="overlay" id="avatarOverlay">
+    <div class="overlayCard">
+      <div class="overlayTop"><h2>Avatar wählen</h2></div>
+      <div class="overlayRule"></div>
+      <div class="avatarGrid" id="avatarGrid"></div>
+      <div class="overlayActions">
+        <button class="overlayCloseBtn darkAlt" id="closeAvatarOverlay">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="davyOverlay">
+    <div class="overlayCard">
+      <div class="overlayTop"><h2 id="davyTitle">Davy Jones' Locker</h2></div>
+      <div class="smallBlock" id="davyHint">Wähle den einen Gegner, dessen Bust-Karten du im ganzen Spiel bankst.</div>
+      <div class="simpleChoiceList" id="davyList"></div>
+    </div>
+  </div>
+
+  <div class="winScreen" id="winScreen">
+    <div class="winCard">
+      <div class="small">Siegerehrung</div>
+      <h1 style="margin:10px 0 0">🏆 <span id="winnerName">-</span></h1>
+      <div class="sub">mit <b id="winnerScore">0</b> Punkten</div>
+      <div class="rank" id="rank"></div>
+      <div class="overlayActions endGameControls" id="endGameControls" style="display:none;margin-top:24px">
+        <label class="endVariantPicker">Variante
+          <select id="endRulesetSelect">
+            <option value="classic">Original</option>
+            <option value="mermaid">Meerjungfrau</option>
+          </select>
+        </label>
+        <button class="overlayCloseBtn" id="newGameBtn" style="display:none">Neues Spiel</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="sDraw" preload="auto"><source src="data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YRAAAAAA" type="audio/wav"></audio>
+  <audio id="sBank" preload="auto"><source src="data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YRAAAAAA" type="audio/wav"></audio>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
